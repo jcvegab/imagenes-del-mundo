@@ -10,10 +10,13 @@ export default defineConfig({
   plugins: [
     vue(),
     vueDevTools(),
-    Sitemap({
-      hostname: 'https://imagenes-del-mundo.jcvegab.dev',
-      dynamicRoutes: ['/', '/login', '/about'],
-    }),
+    {
+      ...Sitemap({
+        hostname: 'https://imagenes-del-mundo.jcvegab.dev',
+        dynamicRoutes: ['/', '/login', '/about'],
+      }),
+      apply: 'build',
+    },
   ],
   resolve: {
     alias: {
